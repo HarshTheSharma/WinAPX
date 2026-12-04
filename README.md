@@ -60,21 +60,25 @@ You can export:
 Exported apps appear as standard Windows shortcuts and can be launched with a double-click.
 
 ### Command Line Interface
-Prefer the terminal?  
-Everything available in the GUI is also supported through the CLI via a consistent and clear grammar:
+Environment commands put the action first. Exporting an environment stops its WSL distro and writes a `.tar` archive.
 
 ```
-
 winapx list
-winapx create <env> [--distro <distro>] [--install-dir <path>] [--packages] […]
+winapx create <env> [--distro <distro>] [--install-dir <path>] [--packages "<p1> <p2>..."]
 winapx import <env> <tar>
-winapx export <env> <app> [--command <cmd>] […]
+winapx export <env> <out.tar>
 winapx delete <env>
-winapx launch <app>
-
 ```
 
-The CLI and GUI are fully interchangeable.
+App commands put the environment name first. Use the app list to look up the ID for `launch`.
+
+```
+winapx <env> list
+winapx <env> export <displayName> --cmd "<command>"
+winapx <env> launch <appId>
+```
+
+Run `winapx --help` for all commands and options.
 
 ---
 
